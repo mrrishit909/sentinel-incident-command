@@ -137,7 +137,8 @@ function EvidencePacket({ id }: { id: string }) {
 
 function EntityCard({ id }: { id: string }) {
   const e = useApp((s) => s.byId.get(id));
-  const findings = useApp((s) => s.findings.filter((f) => f.entities.includes(id)));
+  const all = useApp((s) => s.findings);
+  const findings = useMemo(() => all.filter((f) => f.entities.includes(id)), [all, id]);
   const scenario = useApp((s) => s.scenario);
   if (!e) return null;
   const evs = scenario ? scenario.events.filter((x) => x.actor === id || x.target === id) : [];
