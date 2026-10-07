@@ -1,0 +1,24 @@
+{
+ "base": "http://127.0.0.1:8530",
+ "httpClients": 32,
+ "seconds": 10,
+ "http": {
+  "requests": 18931,
+  "rps": 1893,
+  "p50": 15.3,
+  "p95": 26.6,
+  "p99": 35.5,
+  "errors": 0,
+  "rateLimited": 0
+ },
+ "websocket": {
+  "requested": 2000,
+  "open": 2000,
+  "failed": 0,
+  "openedInMs": 589,
+  "investigateStatus": 201,
+  "investigateMs": 738,
+  "progressMessagesDelivered": 56000,
+  "perSubscriber": 28
+ }
+}

@@ -1,0 +1,10 @@
+export const n = (x: number) => x.toLocaleString("en-US");
+export const usd = (x: number) => (x < 0.01 ? `$${x.toFixed(4)}` : `$${x.toFixed(2)}`);
+export const pct = (x: number) => `${Math.round(x * 100)}%`;
+export const utc = (t: number | string) => { const d = new Date(t); return `${d.toISOString().slice(5, 10).replace("-", " ")} ${d.toISOString().slice(11, 19)} UTC`; };
+export const hhmm = (t: number | string) => new Date(t).toISOString().slice(11, 16);
+export const bytes = (b: number) => (b >= 1e9 ? `${(b / 1e9).toFixed(2)} GB` : b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1e3)} KB`);
+export const tier = { haiku: "H", sonnet: "S", opus: "O" } as const;
+export const verdictIcon = { supported: "✓", weak: "◇", unsupported: "✗" } as const;
+export const sevIcon = { critical: "▲▲", high: "▲", medium: "◆", low: "●" } as const;
+export const words = (s: string) => s.replace(/_/g, " ");
