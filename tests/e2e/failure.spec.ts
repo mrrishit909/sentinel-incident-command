@@ -2,6 +2,9 @@
 // threat-intel provider outage (partial run, synthesis still happens), the event store going down, and GPU context loss.
 import { expect, test } from "@playwright/test";
 import { done, ready, state } from "./helpers.ts";
+// Chrome on the Linux CI runner sometimes crashes the tab ("This page couldn't load") right after a WebGL context is
+// lost on purpose; the app's own handler only flips a flag. On CI these tests get two retries and must still pass.
+test.describe.configure({ retries: process.env.CI ? 2 : 0 });
 
 test("429 storm on haiku and sonnet: retries, escalation, the run still completes", async ({ page }) => {
   await ready(page, "/?enter=1");
