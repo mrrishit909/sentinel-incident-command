@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 
-const root = new URL("../apps/web/out/", import.meta.url).pathname, base = process.env.BASE ?? "", port = Number(process.env.PORT ?? 8439);
+const root = new URL("../apps/web/out/", import.meta.url).pathname, base = process.env.BASE ?? "", port = Number(process.env.PORT ?? 8539);
 const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".txt": "text/plain", ".woff2": "font/woff2", ".mp4": "video/mp4", ".webm": "video/webm" };
 createServer(async (req, res) => {
   let p = decodeURIComponent((req.url ?? "/").split("?")[0]);
